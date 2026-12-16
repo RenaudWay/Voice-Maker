@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Maker</title>
+<!-- look.css is an exact copy of the Filler Cutter look; voice.css only adds the text box and this page's layout -->
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="voice.css">
+</head><body>
+<div class="fc vm">
+  <div class="top">
+    <div class="brand">RenaudWay · Voice Maker</div>
+    <div class="sw" id="theme"><span class="swt" data-t="light">Light</span><div class="track"><div class="cap"></div></div><span class="swt" data-t="dark">Dark</span></div>
+  </div>
+
+  <div class="display thick">
+    <div class="spoken" id="spoken"></div>
+    <div class="dgroup">
+      <div><div class="seg name cyc" id="d-voice" title="Click for the next English voice">—</div><div class="dl">Voice · click</div></div>
+      <div><div class="seg name" id="d-var">—</div><div class="dl">Character</div></div>
+      <div><div class="seg" id="d-speed">140</div><div class="dl">Speed · wpm</div></div>
+      <div><div class="seg" id="d-len">--.-s</div><div class="dl">Length</div></div>
+      <div><div class="seg" id="d-words">0</div><div class="dl">Words</div></div>
+    </div>
+    <div class="dline"><span class="text" id="d-msg">TYPE A LINE, THEN PRESS PLAY</span><span class="ladder" id="d-lights"></span></div>
+  </div>
+  <div class="msg" id="warn" hidden><span id="warn-text"></span><span class="keys" id="warn-keys"></span></div>
+
+  <div class="panel">
+    <div class="ph"><span>Text to speak</span><span class="lbl hint">⌘Return – Play    ⌘S – Save</span></div>
+    <span class="area"><textarea id="line" spellcheck="true"></textarea></span>
+    <div class="hset vrow">
+      <div><span class="lbl">Voice</span><span class="sel wide"><select id="voice" aria-label="Voice"></select></span></div>
+      <div><span class="lbl">Character</span><span class="sel"><select id="variant" aria-label="Character"></select></span></div>
+      <div class="speed"><span class="lbl">Speed</span><span class="pair">
+        <button class="key small" id="slower" title="Slower">−</button>
+        <input type="range" class="fader" id="speed" min="40" max="400" step="5" value="140" aria-label="Speed">
+        <button class="key small" id="faster" title="Faster">+</button></span></div>
+      <div class="go"><button class="big orange" id="play"><svg class="tri" viewBox="0 0 9 10"><path d="M0 0 L9 5 L0 10 Z"/></svg><span id="play-t">PLAY</span></button>
+        <button class="big lightk" id="save" title="Save as WAV (or AIFF): pick the folder and name">SAVE</button></div>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body></html>

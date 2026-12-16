@@ -1,0 +1,53 @@
+/* Voice Maker: only what look.css (the Filler Cutter look, copied unchanged) doesn't already have. */
+html, body { overflow-x: hidden }
+.vm { max-width: 980px; padding-top: 14px }
+
+/* the thick screen: the line, word by word in time with the voice (the display's own colours and font) */
+.display.thick { padding: 12px 30px 14px }
+.spoken { height: 98px; overflow: hidden; margin-top: 4px;
+          font: 500 24px/1.35 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .04em; color: #4a403b;
+          white-space: pre-wrap; overflow-wrap: anywhere }
+.spoken .ready { color: #ff6a1f; letter-spacing: .12em }
+.spoken .status { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 10px; font-size: 14px; letter-spacing: .1em;
+                  text-transform: uppercase; color: #a99c93 }
+.cyc { cursor: pointer; user-select: none }
+.spoken .status .cyc { color: #ff6a1f; border-bottom: 1px dashed rgba(255,106,31,.45) }
+.seg.cyc:hover, .spoken .status .cyc:hover { text-shadow: 0 0 6px rgba(255,106,31,.75) }
+.spoken .said { color: #ff6a1f }
+.spoken .now { color: #ff6a1f; text-shadow: 0 0 6px rgba(255,106,31,.75) }
+html.dark .spoken { color: #2f3a33 }
+html.dark .spoken .ready, html.dark .spoken .status .cyc { color: var(--lit); text-shadow: var(--litglow) }
+html.dark .spoken .status { color: var(--dlabel) }
+html.dark .spoken .status .cyc { border-bottom-color: rgba(111,242,160,.45) }
+html.dark .seg.cyc:hover, html.dark .spoken .status .cyc:hover { text-shadow: 0 0 10px rgba(111,242,160,.9) }
+html.dark .spoken .said { color: var(--lit); text-shadow: var(--litglow) }
+html.dark .spoken .now { color: var(--lit); text-shadow: 0 0 10px rgba(111,242,160,.9) }
+
+/* the typing box: a plain, easy-to-read box on the light panel */
+.area { display: block }
+.area textarea { display: block; width: 100%; min-height: 84px; max-height: 300px; resize: vertical; padding: 12px 14px; border: 0;
+       border-radius: 10px; background: rgba(255,255,255,.75); color: #2E2723; font: 400 15px/1.5 "Avenir Next", Avenir, -apple-system, sans-serif;
+       box-shadow: inset 0 1px 3px rgba(0,0,0,.18); outline: none }
+.area textarea::placeholder { color: #a39c94 }
+.area textarea:focus { box-shadow: inset 0 1px 3px rgba(0,0,0,.18), 0 0 0 2px rgba(255,106,31,.45) }
+html.dark .area textarea { background: #262321; color: var(--ink); box-shadow: inset 0 1px 3px rgba(0,0,0,.6) }
+html.dark .area textarea::placeholder { color: var(--ledoff) }
+html.dark .area textarea:focus { box-shadow: inset 0 1px 3px rgba(0,0,0,.6), 0 0 0 2px rgba(111,242,160,.45) }
+
+.vrow { margin-top: 16px }
+.sel.wide { min-width: 250px }
+.sel select optgroup { color: #2E2723 }
+.speed .pair { gap: 10px }
+.speed input.fader { width: 170px; margin: 0 }
+.go { margin-left: auto; display: flex; gap: 12px }
+.big .tri { width: 9px; height: 10px; margin: -2px 9px 0 0; fill: #fff }
+html.dark .big .tri { fill: var(--ink) }
+.big#play { min-width: 112px }
+html.dark .big#play.down .tri { fill: var(--lit); filter: drop-shadow(0 0 3px var(--actglow)) }
+.seg.name { max-width: 210px }
+.msg b { font-weight: 600 }
+
+.ph .hint { white-space: pre; color: #2E2723 }
+html.dark .ph .hint { color: var(--ink) }
+/* the divider under the words sits outside the scrolling area, so a 4th line never peeks through */
+.spoken + .dgroup { margin-top: 16px; padding-top: 14px; border-top: 1px solid #2b2522 }

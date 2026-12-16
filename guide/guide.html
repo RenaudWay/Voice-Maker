@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Voice Maker guide</title>
+<!-- RenaudWay app guide template (Voice Maker first; Filler Cutter guide to match).
+     Uses the app's own look.css; print to PDF with build-guide.sh. -->
+<link rel="stylesheet" href="../web/look.css">
+<style>
+  @page { size: A4; margin: 0 }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  body { background: #e7e4df; font-size: 12.5px; line-height: 1.5 }
+  .page { width: 210mm; height: 297mm; padding: 14mm 15mm 12mm; position: relative; overflow: hidden;
+          background: linear-gradient(#e7e4df, #dedad4); page-break-after: always }
+  .page:last-child { page-break-after: auto }
+
+  .top { padding: 14px 20px }
+  .top img { width: 34px; height: 34px; border-radius: 8px; display: block }
+  .top .pg { font: 500 11px/1 "Avenir Next", Avenir, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8a817a }
+
+  .display.cover { margin-top: 12px; padding: 18px 30px 14px; box-shadow: none }
+  .cover h1 { margin: 0; font: 500 38px/1.1 ui-monospace, "SF Mono", Menlo, monospace; color: #ff6a1f; letter-spacing: .04em;
+              text-shadow: 0 0 10px rgba(255,106,31,.35) }
+  .cover p { margin: 6px 0 14px; font: 500 14px/1.45 ui-monospace, "SF Mono", Menlo, monospace; color: #6e625b }
+  .cover .dgroup { border-top: 1px solid #2b2522; padding-top: 14px }
+  .cover .seg { font-size: 20px }
+
+  .panel { margin-top: 12px; padding: 14px 20px 12px; border-radius: 14px; background: rgba(255,255,255,.55) }
+  h2 { margin: 0 0 8px; font: 600 10px/1 "Avenir Next", Avenir, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8a817a }
+  h3 { margin: 0 0 3px; font-size: 13.5px; font-weight: 600 }
+  p { margin: 0 0 8px }
+  .shot { display: block; width: 60%; margin: 2px auto 0; border-radius: 10px; border: 1px solid #cfc9c2 }
+  .cap-note { text-align: center; margin-top: 8px; font-size: 10.5px; color: #7a6d66 }
+
+  .cmd { margin: 6px 0 8px; padding: 10px 14px; border-radius: 8px; background: linear-gradient(#1b1817, #0f0d0c);
+         box-shadow: inset 0 2px 6px rgba(0,0,0,.8); font: 500 9.6px/1.55 ui-monospace, "SF Mono", Menlo, monospace;
+         color: #ff6a1f; word-break: break-all; white-space: pre-wrap }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+  .warn { display: flex; gap: 10px; align-items: flex-start; margin-top: 4px; font-size: 11.5px }
+  .warn b.dot { flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: #ff6a1f;
+              }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 9px 0;
+                border-top: 1px solid rgba(46,39,35,.1) }
+  ol.steps li:first-child { border-top: 0; padding-top: 2px }
+  ol.steps li:before { content: counter(s, decimal-leading-zero); display: flex; align-items: center; justify-content: center;
+                height: 30px; border-radius: 6px; background: linear-gradient(#1b1817, #0f0d0c); color: #ff6a1f;
+                font: 500 14px/1 ui-monospace, "SF Mono", Menlo, monospace; box-shadow: inset 0 2px 5px rgba(0,0,0,.7) }
+  ol.steps p { margin: 0 }
+  .chip { display: inline-flex; align-items: center; height: 22px; padding: 1px 11px 0; margin: 0 2px; border-radius: 11px;
+          font-size: 10.5px; font-weight: 700; letter-spacing: .06em; vertical-align: 1px; white-space: nowrap;
+          box-shadow: 0 2px 0 #a39c94; background: #dcd7d0; color: #2E2723 }
+  .chip.orange { color: #fff; background: linear-gradient(#ff7a33, #e5541a) }
+  .chip.white { background: rgba(255,255,255,.85) }
+  .lcd { font: 500 11.5px ui-monospace, "SF Mono", Menlo, monospace; color: #ff6a1f; background: #141110;
+         padding: 1px 6px; border-radius: 4px }
+
+  table.keys { width: 100%; border-collapse: collapse }
+  table.keys td { padding: 7px 0; border-top: 1px solid rgba(46,39,35,.1); vertical-align: middle }
+  table.keys tr:first-child td { border-top: 0 }
+  table.keys td:first-child { width: 120px }
+  ul.tips { margin: 0; padding-left: 16px }
+  ul.tips li { margin-bottom: 5px }
+
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 9mm; display: flex; justify-content: space-between;
+          font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: #9a9089 }
+  /* print: Chrome turns blurred shadows into grey boxes in PDFs, so only hard edges here */
+  .big, .key, .cap, .display, .sel { box-shadow: none !important }
+  .top { box-shadow: none }
+  .mac { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 12px 20px; border-radius: 14px;
+         background: rgba(255,255,255,.55); font-size: 12.5px }
+  .mac .lcd { flex: none; font-size: 12px; padding: 4px 9px }
+  .shot { width: 90% !important }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:14px"><img src="../icon/Voice Maker icon.png" alt=""><span class="brand">RenaudWay · Voice Maker</span></div>
+    <span class="pg">Guide</span>
+  </div>
+
+  <div class="display cover">
+    <h1>VOICE MAKER</h1>
+    <p>Type a line. Hear it. Save it as a sound file.</p>
+    <div class="dgroup">
+      <div><div class="seg">BRITISH</div><div class="dl">Opens on</div></div>
+      <div><div class="seg">140</div><div class="dl">Words a minute</div></div>
+      <div><div class="seg">40–400</div><div class="dl">Speed range</div></div>
+      <div><div class="seg">WAV·AIFF</div><div class="dl">Saves as</div></div>
+    </div>
+  </div>
+
+  <div class="mac">
+    <span class="lcd">FOR APPLE MAC</span>
+    <span>Apple Silicon Macs only (M1 or later), with <b>macOS 12 Monterey or later</b>. It doesn't run on older Intel Macs, Windows, iPhone or iPad.</span>
+  </div>
+
+  <div class="panel">
+    <h2>What it is</h2>
+    <p>Voice Maker turns typed text into speech, then saves it as a WAV or AIFF sound file for
+       Final Cut Pro, Logic or anywhere else. The voice engine (eSpeak NG) is built into the app, so there is nothing else to install,
+       and it works without the internet.</p>
+    <img class="shot" src="screen-playing.png" alt="Voice Maker playing a line">
+    <div class="cap-note">While it plays, the black screen lights up each word in orange as it is spoken.</div>
+  </div>
+
+  <div class="foot"><span>RenaudWay Corp</span><span>Voice Maker guide · 1 / 3</span></div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:14px"><img src="../icon/Voice Maker icon.png" alt=""><span class="brand">RenaudWay · Voice Maker</span></div>
+    <span class="pg">Install it</span>
+  </div>
+
+  <div class="panel">
+    <h2>Install it</h2>
+    <ol class="steps">
+      <li><div><h3>Unzip it</h3><p>Double-click <b>Voice Maker.zip</b>. The Voice Maker app appears next to it.</p></div></li>
+      <li><div><h3>Move it into Applications</h3><p>Drag <b>Voice Maker</b> into the <b>Applications</b> folder in Finder.</p></div></li>
+      <li><div><h3>Open it</h3><p>Double-click Voice Maker in Applications, or find it in Launchpad or Spotlight. The first time, allow it as shown below.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h2>The first time you open it</h2>
+    <p>Voice Maker doesn't come from the App Store, so the Mac asks you to allow it once. After that it opens normally.</p>
+    <ol class="steps">
+      <li><div><h3>A warning appears</h3>
+        <p>It says <b>“Voice Maker” Not Opened</b> (on older Macs, <b>“Voice Maker” can't be opened</b>), because Apple
+           couldn't check it. Press the button that closes the message: <span class="chip white">Done</span>, <span class="chip white">OK</span> or <span class="chip white">Cancel</span>, depending on your macOS.
+           <b>Don't press Move to Bin</b>, which throws the app away.</p></div></li>
+      <li><div><h3>Allow it in System Settings</h3>
+        <p>Open <b>System Settings → Privacy &amp; Security</b> and scroll down to <b>Security</b> (on macOS 12 Monterey: <b>System Preferences → Security &amp; Privacy → General</b>). You'll see
+           <b>“Voice Maker” was blocked</b>. Press <span class="chip">Open Anyway</span>.</p></div></li>
+      <li><div><h3>Confirm</h3>
+        <p>Press <span class="chip">Open Anyway</span> once more, then type your Mac password or use Touch ID.
+           Voice Maker opens and is allowed from now on.</p></div></li>
+    </ol>
+    <div class="warn"><b class="dot"></b><span><b>On macOS 12 to 14</b> there's a quicker way: right-click (or Control-click) Voice Maker in
+      Applications, choose <b>Open</b>, then press <span class="chip">Open</span> in the message.</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Other permissions</h2>
+    <p>None. Voice Maker doesn't ask for the microphone, camera, contacts or internet. It only saves files where you
+       choose in the save window, so the Mac doesn't need to ask about anything else.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Credits and licence</h2>
+    <p>Voice Maker is made by <b>RenaudWay Corp</b>. Its voices come from <b>eSpeak NG</b> 1.52.0
+       (github.com/espeak-ng/espeak-ng), by the eSpeak NG contributors, based on eSpeak by Jonathan Duddington.</p>
+    <p style="margin:0">Both are free software under the <b>GNU General Public License v3</b>: you can use, share and change them,
+       and anyone who shares a changed version shares its source code too. The source code for Voice Maker and
+       eSpeak NG is on the Voice Maker GitHub page, and the full licence is inside the app. It comes with no warranty.</p>
+  </div>
+
+  <div class="foot"><span>RenaudWay Corp</span><span>Voice Maker guide · 2 / 3</span></div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="page">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:14px"><img src="../icon/Voice Maker icon.png" alt=""><span class="brand">RenaudWay · Voice Maker</span></div>
+    <span class="pg">How to use it</span>
+  </div>
+
+  <div class="panel">
+    <h2>Make a voice line</h2>
+    <ol class="steps">
+      <li><div><h3>Type your text</h3>
+        <p>Type or paste it in the <b>Text to speak</b> box. The black screen shows how long it will be and how many words.</p></div></li>
+      <li><div><h3>Pick a voice</h3>
+        <p>It starts on <span class="lcd">BRITISH</span> English with the <span class="lcd">STANDARD</span> character.
+           Click the voice name on the black screen to step through the English accents: British, American, Scottish,
+           Caribbean, Received Pronunciation, Lancaster, West Midlands and New York. The <b>Voice</b> list below has every
+           language, more than 100 of them.</p></div></li>
+      <li><div><h3>Pick a character</h3>
+        <p>The <b>Character</b> list changes how the voice sounds: male, female, older, whispery, robotic and more. <b>Standard</b> is the plain voice.</p></div></li>
+      <li><div><h3>Set the speed</h3>
+        <p>Drag the slider, or tap <span class="chip">−</span> and <span class="chip">+</span> for 10 at a time.
+           It goes from 40 to 400 words a minute and opens on 140 each time.</p></div></li>
+      <li><div><h3>Play it</h3>
+        <p>Press <span class="chip orange">▶ PLAY</span> to hear it. Each word lights up as it is spoken.
+           Press <span class="chip orange">▶ STOP</span> or Esc to stop.</p></div></li>
+      <li><div><h3>Save it</h3>
+        <p>Press <span class="chip white">SAVE</span>. A normal Mac save window opens. Choose the folder and name,
+           and pick <b>WAV</b> (the standard choice) or <b>AIFF</b> from <b>Format</b>. It opens in the last folder you used, and the name
+           starts with the first few words of your text.</p></div></li>
+      <li><div><h3>Find the file</h3>
+        <p>When it's saved, the app says where. Press <span class="chip">Show in Finder</span> to go straight to the file, or <span class="chip">OK</span> to carry on.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="two">
+    <div class="panel">
+      <h2>Keyboard shortcuts</h2>
+      <table class="keys">
+        <tr><td><span class="lcd">⌘ Return</span></td><td>Play</td></tr>
+        <tr><td><span class="lcd">⌘ S</span></td><td>Save</td></tr>
+        <tr><td><span class="lcd">Esc</span></td><td>Stop playing</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Good to know</h2>
+      <ul class="tips">
+        <li>It always opens fresh: an empty text box, British English, Standard character, 140 words a minute, in Light. The <b>Light / Dark</b> switch at the top changes the look.</li>
+        <li>Below 80 words a minute, the voice is slowed down after it's made, so the slowest speeds can sound slightly stretched.</li>
+        <li>No internet is needed, and nothing you type leaves the Mac.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>Voice engine: eSpeak NG 1.52 · GPL v3 (licence inside the app)</span><span>Voice Maker guide · 3 / 3</span></div>
+</section>
+
+</body>
+</html>
