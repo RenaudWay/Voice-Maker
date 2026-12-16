@@ -50,3 +50,5 @@ See [BUILDING.md](BUILDING.md).
 - [Filler Cutter](https://github.com/RenaudWay/Filler-Cutter): cuts the ums and ers out of Final Cut Pro interviews
 - [Krugerrand Tracker](https://github.com/RenaudWay/Krugerrand-Tracker): the live value of a 1 oz gold Krugerrand, with charts
 - [Drive Downloader](https://github.com/RenaudWay/Drive-Downloader): downloads every file in a Google Drive folder at once
+
+All of them are free software under the GNU General Public License v3 or later.
